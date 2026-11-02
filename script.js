@@ -11,40 +11,40 @@ function createDonateDropdown() {
     overlay.innerHTML = `
         <div id="donateDropdownBox" class="modal donate-modal">
             <div class="modal-content">
-                <button id="donateDropdownClose" class="modal-close-x" title="close">
-                    <i class="nf nf-fa-times"></i>
-                </button>
+                <md-icon-button id="donateDropdownClose" class="modal-close-x" title="close" aria-label="Close">
+                    <md-icon>close</md-icon>
+                </md-icon-button>
                 <div class="modal-header">
-                    <i class="nf nf-fa-heart" style="color:#e74c3c; font-size:40px;"></i>
+                    <md-icon style="color:#e74c3c; font-size:40px;">favorite</md-icon>
                     <h2>support the dev!</h2>
                     <p class="modal-sub">this tool is 100% free — any support helps a ton</p>
                 </div>
                 <div class="modal-body">
                     <div class="dd-btn-row">
-                        <a class="dd-link-btn" href="https://absolllute.com/store/mega_hack?gift=1" target="_blank" rel="noopener">
-                            <i class="nf nf-fa-shopping_cart dd-icon"></i>
+                        <md-text-button class="dd-link-btn" href="https://absolllute.com/store/mega_hack?gift=1" target="_blank" rel="noopener">
+                            <md-icon slot="icon">shopping_cart</md-icon>
                             <span class="dd-label">
                                 Buy MHv9
                                 <span class="dd-sub">get me Mega Hack v9 as a gift!(it'll be a W)</span>
                             </span>
-                            <i class="nf nf-fa-external_link dd-arrow"></i>
-                        </a>
-                        <a class="dd-link-btn" href="https://throne.com/MalikHw47" target="_blank" rel="noopener">
-                            <i class="nf nf-fa-gift dd-icon"></i>
+                            <md-icon slot="trailing-icon">open_in_new</md-icon>
+                        </md-text-button>
+                        <md-text-button class="dd-link-btn" href="https://throne.com/MalikHw47" target="_blank" rel="noopener">
+                            <md-icon slot="icon">redeem</md-icon>
                             <span class="dd-label">
                                 Get me a gift!
                                 <span class="dd-sub">Gift me anything else from Throne</span>
                             </span>
-                            <i class="nf nf-fa-external_link dd-arrow"></i>
-                        </a>
-                        <a class="dd-link-btn" href="https://discord.gg/G9bZ92eg2n" target="_blank" rel="noopener">
-                            <i class="nf nf-fa-discord dd-icon"></i>
+                            <md-icon slot="trailing-icon">open_in_new</md-icon>
+                        </md-text-button>
+                        <md-text-button class="dd-link-btn" href="https://discord.gg/G9bZ92eg2n" target="_blank" rel="noopener">
+                            <md-icon slot="icon">forum</md-icon>
                             <span class="dd-label">
                                 Boost our Discord server
                                 <span class="dd-sub">join &amp; boost my discord community</span>
                             </span>
-                            <i class="nf nf-fa-external_link dd-arrow"></i>
-                        </a>
+                            <md-icon slot="trailing-icon">open_in_new</md-icon>
+                        </md-text-button>
                     </div>
                     <div class="dd-kofi-wrap" id="kofiWidgetZone"></div>
                 </div>
@@ -107,8 +107,11 @@ document.addEventListener('DOMContentLoaded', function() {
     const authIn = document.getElementById('packAuthor');
     const nameIn = document.getElementById('packName');
     const packIconIn = document.getElementById('packIcon');
+    const packIconButton = document.getElementById('packIconButton');
     const packIconPrev = document.getElementById('packIconPreview');
     const packIconImg = document.getElementById('packIconImg');
+
+    packIconButton.addEventListener('click', () => packIconIn.click());
 
     const now = new Date();
     const mnth = now.getMonth() + 1;
@@ -243,7 +246,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <h3>✓ done!</h3>
                 <p>Icon pack created with ${procsdImgs.length} icon(s)!</p>
                 <p style="font-size: 14px; color: #666; margin-top: 10px;">
-                    <i class="nf nf-fa-download"></i> download started!
+                    <md-icon>download</md-icon> download started!
                 </p>
             `;
 
@@ -307,9 +310,9 @@ document.addEventListener('DOMContentLoaded', function() {
                     <p style="font-size: 16px; color: #666;">
                         bruh... really? aight im still gonna process it but damn
                     </p>
-                    <button type="button" class="modal-btn close-btn" id="closeControversial">
-                        <i class="nf nf-fa-times"></i> my bad
-                    </button>
+                    <md-text-button type="button" class="modal-btn close-btn" id="closeControversial">
+                        <md-icon>close</md-icon> my bad
+                    </md-text-button>
                 </div>
             </div>
         `;
@@ -381,11 +384,11 @@ document.addEventListener('DOMContentLoaded', function() {
     function ytPlaceholder() {
         return `
             <div class="youtube-placeholder">
-                <i class="nf nf-fa-video_camera"></i>
+                <md-icon>videocam</md-icon>
                 <p>we're looking for anyone who can do the yt tutorial video!</p>
-                <a href="https://forms.gle/3jY4UEEc5tBVBVWm7" target="_blank">
-                    <i class="nf nf-fa-external_link"></i> help us out
-                </a>
+                <md-text-button href="https://forms.gle/3jY4UEEc5tBVBVWm7" target="_blank">
+                    <md-icon slot="icon">open_in_new</md-icon> help us out
+                </md-text-button>
             </div>
         `;
     }
@@ -412,7 +415,7 @@ document.addEventListener('DOMContentLoaded', function() {
         mod.innerHTML = `
             <div class="modal-content">
                 <div class="modal-header">
-                    <i class="nf nf-fa-heart" style="color: #e74c3c; font-size: 48px;"></i>
+                    <md-icon style="color: #e74c3c; font-size: 48px;">favorite</md-icon>
                     <h2>liking it?</h2>
                 </div>
                 <div class="modal-body">
@@ -421,12 +424,12 @@ document.addEventListener('DOMContentLoaded', function() {
                         if u found it helpful, consider donating!
                     </p>
                     <div class="modal-buttons">
-                        <button type="button" class="modal-btn donate-btn" id="openDonateFromModal">
-                            <i class="nf nf-fa-heart"></i> donate
-                        </button>
-                        <button type="button" class="modal-btn close-btn" id="closeDonate">
-                            <i class="nf nf-fa-times"></i> nah
-                        </button>
+                        <md-text-button type="button" class="modal-btn donate-btn" id="openDonateFromModal">
+                            <md-icon>favorite</md-icon> donate
+                        </md-text-button>
+                        <md-text-button type="button" class="modal-btn close-btn" id="closeDonate">
+                            <md-icon>close</md-icon> nah
+                        </md-text-button>
                     </div>
                     <p style="font-size: 12px; color: #999; margin-top: 15px;">
                         no pressure! ur download already started
@@ -464,7 +467,7 @@ document.addEventListener('DOMContentLoaded', function() {
         shareMod.innerHTML = `
             <div class="modal-content">
                 <div class="modal-header">
-                    <i class="nf nf-fa-share_alt" style="color: #667eea; font-size: 48px;"></i>
+                    <md-icon style="color: #667eea; font-size: 48px;">share</md-icon>
                     <h2>spread the site!</h2>
                 </div>
                 <div class="modal-body">
@@ -475,12 +478,12 @@ document.addEventListener('DOMContentLoaded', function() {
                         <textarea id="shareTextArea" readonly>${shareTxt}</textarea>
                     </div>
                     <div class="modal-buttons">
-                        <button type="button" class="modal-btn copy-btn" id="copyShareTxt">
-                            <i class="nf nf-fa-copy"></i> copy
-                        </button>
-                        <button type="button" class="modal-btn close-btn" id="closeShare">
-                            <i class="nf nf-fa-times"></i> close
-                        </button>
+                        <md-text-button type="button" class="modal-btn copy-btn" id="copyShareTxt">
+                            <md-icon>content_copy</md-icon> copy
+                        </md-text-button>
+                        <md-text-button type="button" class="modal-btn close-btn" id="closeShare">
+                            <md-icon>close</md-icon> close
+                        </md-text-button>
                     </div>
                     <p style="font-size: 12px; color: #999; margin-top: 15px;">
                         post it anywhere! reddit, discord, X, wherever
@@ -496,10 +499,10 @@ document.addEventListener('DOMContentLoaded', function() {
             const txtarea = document.getElementById('shareTextArea');
             txtarea.select();
             document.execCommand('copy');
-            this.innerHTML = '<i class="nf nf-fa-check"></i> copied!';
+            this.innerHTML = '<md-icon>check</md-icon> copied!';
             this.style.background = '#28a745';
             setTimeout(() => {
-                this.innerHTML = '<i class="nf nf-fa-copy"></i> copy';
+                this.innerHTML = '<md-icon>content_copy</md-icon> copy';
                 this.style.background = '';
             }, 2000);
         });
@@ -539,9 +542,9 @@ document.addEventListener('DOMContentLoaded', function() {
                     <p style="font-size: 24px; font-weight: 700; color: #e74c3c; margin: 20px 0;">
                         Only $99.99/month!
                     </p>
-                    <button type="button" class="modal-btn donate-btn" id="fakePremiumBtn" style="font-size: 20px; padding: 20px;">
+                    <md-text-button type="button" class="modal-btn donate-btn" id="fakePremiumBtn">
                         UPGRADE NOW
-                    </button>
+                    </md-text-button>
                     <p style="font-size: 10px; color: #999; margin-top: 20px;">
                         *auto-renews forever, cant cancel, we keep charging even after u die
                     </p>
@@ -559,9 +562,9 @@ document.addEventListener('DOMContentLoaded', function() {
                 <p style="font-size: 16px; color: #666; margin: 20px 0;">
                     this shits free forever lmao
                 </p>
-                <button type="button" class="modal-btn close-btn" id="closeAprilFools">
-                    <i class="nf nf-fa-times"></i> aight cool
-                </button>
+                <md-text-button type="button" class="modal-btn close-btn" id="closeAprilFools">
+                    <md-icon>close</md-icon> aight cool
+                </md-text-button>
             `;
             document.getElementById('closeAprilFools').addEventListener('click', () => {
                 modOvr.classList.remove('active');

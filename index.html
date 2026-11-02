@@ -16,7 +16,20 @@
     <meta name="share-text" content="Yo check out this free tool to make custom GD icons from any pic! No tutorials needed, just upload and download. Supports up to 99 images!">
     <meta name="color-scheme" content="light dark">
     <link rel="icon" type="image/png" href="pack.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0&family=Roboto:wght@400;500;700" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script type="importmap">
+        {
+            "imports": {
+                "@material/web/": "https://esm.run/@material/web/"
+            }
+        }
+    </script>
+    <script type="module">
+        import '@material/web/all.js';
+    </script>
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2613515169840820" crossorigin="anonymous"></script>
@@ -26,22 +39,22 @@
 
     <div class="main-layout">
         <div class="youtube-container">
-            <h3><i class="nf nf-fa-youtube_play"></i> Tutorial</h3>
+            <h3><md-icon>smart_display</md-icon> Tutorial</h3>
             <div id="youtubeEmbed"></div>
         </div>
 
         <div class="main-container">
             <h1><img src="head.png" alt="GD Custom Icons Maker" class="logo"></h1>
-            <p class="subtitle">(make ur custom gd icon pack) 2.208 only</p>
+            <p class="subtitle">(make ur custom gd icon pack) 2.208 only (2.2091 soon)</p>
 
             <div class="tutorial-dropdown">
-                <button type="button" class="tutorial-toggle" id="tutorialToggle">
-                    <i class="nf nf-fa-question_circle"></i> HOW TO INSTALL
-                    <i class="nf nf-fa-chevron_down tutorial-arrow"></i>
-                </button>
+                <md-text-button type="button" class="tutorial-toggle" id="tutorialToggle">
+                    <md-icon slot="icon">help</md-icon> HOW TO INSTALL
+                    <md-icon slot="trailing-icon" class="tutorial-arrow">expand_more</md-icon>
+                </md-text-button>
                 <div class="tutorial-content" id="tutorialContent">
                     <div class="tutorial-section">
-                        <h3><i class="nf nf-fa-image"></i> How to get the custom pic</h3>
+                        <h3><md-icon>image</md-icon> How to get the custom pic</h3>
                         <ol>
                             <li>Put your picture here</li>
                             <li>Add the metadata</li>
@@ -50,10 +63,10 @@
                         </ol>
                     </div>
                     <div class="tutorial-section">
-                        <h3><i class="nf nf-fa-wrench"></i> Do the following:</h3>
+                        <h3><md-icon>build</md-icon> Do the following:</h3>
                         <ol>
                             <li>Open GD</li>
-                            <li>Make sure you have <strong>Geode</strong> (if on 2.2081 then wait till it releases)</li>
+                            <li>Make sure you have <strong>Geode</strong> (tho 2.2091 soon)</li>
                             <li>Install the <strong>Texture Loader</strong> and <strong>More Icons</strong> mods from the index</li>
                             <li>Restart</li>
                             <li>Open <code>Settings > Graphics > Textures</code></li>
@@ -64,7 +77,7 @@
                         </ol>
                     </div>
                     <div class="tutorial-section alternate">
-                        <h3><i class="nf nf-fa-clock_o"></i> You hate waiting for Geode:</h3>
+                        <h3><md-icon>schedule</md-icon> You hate waiting for Geode:</h3>
                         <ol>
                             <li>Go to your Geometry Dash folder (usually at <code>C:\Program Files (x86)\Steam\steamapps\common\Geometry Dash\</code>)</li>
                             <li>Go to the <code>resources</code> folder</li>
@@ -76,7 +89,9 @@
             </div>
 
             <div class="shortcuts-help">
-                <span class="shortcuts-icon" title="Keyboard Shortcuts">?</span>
+                <md-icon-button class="shortcuts-icon" title="Keyboard Shortcuts" aria-label="Keyboard shortcuts">
+                    <md-icon>keyboard</md-icon>
+                </md-icon-button>
                 <div class="shortcuts-tooltip">
                     <strong>Keyboard Shortcuts:</strong>
                     <ul>
@@ -91,7 +106,7 @@
             <div id="iconForm">
                 <div class="upload-section">
                     <div class="upload-label" id="dropZone">
-                        <span class="upload-icon"><i class="nf nf-fa-folder_open"></i></span>
+                        <span class="upload-icon"><md-icon>folder_open</md-icon></span>
                         <span>drop ur pics here or click (max 400 pics, 5MB each)</span>
                         <input type="file" id="iconImage" name="iconImage[]" accept="image/*,image/gif" multiple>
                     </div>
@@ -99,65 +114,66 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="packIcon"><i class="nf nf-fa-image"></i> custom pack icon (optional):</label>
+                    <label for="packIcon"><md-icon>image</md-icon> custom pack icon (optional):</label>
                     <div class="pack-icon-upload">
                         <input type="file" id="packIcon" name="packIcon" accept="image/*">
-                        <label for="packIcon" class="pack-icon-label">
-                            <i class="nf nf-fa-upload"></i> upload pack.png
-                        </label>
+                        <md-text-button type="button" id="packIconButton" class="pack-icon-label">
+                            <md-icon slot="icon">upload</md-icon> upload pack.png
+                        </md-text-button>
                         <div id="packIconPreview" style="display:none;">
                             <img id="packIconImg" src="" alt="Pack Icon">
-                            <button type="button" id="removePackIcon" class="remove-pack-icon">×</button>
+                            <md-icon-button type="button" id="removePackIcon" class="remove-pack-icon" aria-label="Remove pack icon">
+                                <md-icon>close</md-icon>
+                            </md-icon-button>
                         </div>
                     </div>
                 </div>
 
                 <div class="form-group">
-                    <label><i class="nf nf-fa-gamepad"></i> gamemodes:</label>
+                    <label><md-icon>sports_esports</md-icon> gamemodes:</label>
                     <div class="ball-options">
                         <label class="ball-checkbox">
-                            <input type="checkbox" id="doCube" name="doCube" checked>
+                            <md-checkbox id="doCube" name="doCube" checked aria-label="Generate cube icons"></md-checkbox>
                             <span>cube</span>
                         </label>
                         <label class="ball-checkbox">
-                            <input type="checkbox" id="doWave" name="doWave" checked>
+                            <md-checkbox id="doWave" name="doWave" checked aria-label="Generate wave icons"></md-checkbox>
                             <span>wave</span>
                         </label>
                         <label class="ball-checkbox">
-                            <input type="checkbox" id="doBall" name="doBall" checked>
+                            <md-checkbox id="doBall" name="doBall" checked aria-label="Generate ball icons"></md-checkbox>
                             <span>ball</span>
                         </label>
                     </div>
                 </div>
 
                 <div class="form-group">
-                    <label for="packName"><i class="nf nf-fa-tag"></i> pack name:</label>
-                    <input type="text" id="packName" name="packName" placeholder="my sick pack" required>
+                    <md-outlined-text-field id="packName" name="packName" label="Pack name" placeholder="my sick pack" required></md-outlined-text-field>
                 </div>
 
                 <div class="form-group">
-                    <label for="packAuthor"><i class="nf nf-fa-user"></i> author:</label>
-                    <input type="text" id="packAuthor" name="packAuthor" placeholder="ur name" required>
+                    <md-outlined-text-field id="packAuthor" name="packAuthor" label="Author" placeholder="ur name" required></md-outlined-text-field>
                 </div>
 
-                <button type="button" id="submitBtn" class="submit-btn">
-                    <span class="btn-text"><i class="nf nf-fa-magic"></i> generate pack</span>
+                <md-text-button type="button" id="submitBtn" class="submit-btn">
+                    <md-icon slot="icon">auto_awesome</md-icon>
+                    <span class="btn-text">generate pack</span>
                     <span class="btn-loading" style="display:none;">
-                        <i class="nf nf-fa-circle_o_notch nf-spin"></i> okay, it's cookin'...
+                        <md-icon>progress_activity</md-icon> okay, it's cookin'...
                     </span>
-                </button>
+                </md-text-button>
             </div>
 
             <div id="result" class="result"></div>
 
             <div id="iconRequestCard" class="icon-request-card" style="display:none;">
                 <div class="icon-request-content">
-                    <i class="nf nf-fa-picture_o" style="font-size: 48px; color: var(--accent);"></i>
+                    <md-icon style="font-size: 48px; color: var(--accent);">image</md-icon>
                     <h3>I need a better website icon</h3>
                     <p>got a cool idea for an icon for this site? You can help!(THIS IS NOT FOR TEXTURE PACK ICONS! DONT USE IT WRONG)</p>
-                    <a href="#" id="iconRequestBtn" target="_blank" class="icon-request-btn">
-                        <i class="nf nf-fa-external_link"></i> request icon
-                    </a>
+                    <md-text-button href="#" id="iconRequestBtn" target="_blank" class="icon-request-btn">
+                        <md-icon slot="icon">open_in_new</md-icon> request icon
+                    </md-text-button>
                 </div>
             </div>
 
@@ -198,7 +214,7 @@
 
                     <details class="faq-item">
                         <summary>Which Geometry Dash versions are currently supported?</summary>
-                        <p>GEODE: The tool targets GD 2.2 (specifically 2.2081) with Geode's Texture Loader. If you're on an older version, the pack won't even show up - Manual file replacement: in the zip data and u swap files manually? yes (ONLY 2.2 THO)</p>
+                        <p>GEODE: The tool targets GD 2.2 (specifically 2.2081)(2.2091 soon) with Geode's Texture Loader. If you're on an older version, the pack won't even show up - Manual file replacement: in the zip data and u swap files manually? yes (ONLY 2.2 THO)</p>
                     </details>
 
                     <details class="faq-item">
@@ -262,34 +278,25 @@
             </div>
 
             <footer class="footer">
-                <p>made with <i class="nf nf-fa-heart"></i> and shit by <strong>MalikHw47</strong></p>
+                <p>made with <md-icon>favorite</md-icon> and shit by <strong>MalikHw47</strong></p>
                 <div class="social-links">
-                    <a href="https://discord.gg/G9bZ92eg2n" target="_blank" title="Discord"><i class="nf nf-fa-discord"></i></a>
-                    <a href="https://discord.gg/VZmHhUN2" target="_blank" title="Discord"><i class="nf nf-md-discord"></i></a>
-                    <a href="https://youtube.com/@MalikHw47" target="_blank" title="YouTube"><i class="nf nf-fa-youtube_play"></i></a>
-                    <a href="https://twitch.tv/MalikHw47" target="_blank" title="Twitch"><i class="nf nf-fa-twitch"></i></a>
-                    <a href="https://github.com/MalikHw" target="_blank" title="GitHub"><i class="nf nf-fa-github"></i></a>
-                    <a href="https://malikhw.github.io" target="_blank" title="Website"><i class="nf nf-fa-globe"></i></a>
-                    <a href="mailto:help.malicorporation@gmail.com" title="Email"><i class="nf nf-fa-envelope"></i></a>
-                    <a href="https://malikhw.github.io/donate" target="_blank" title="Donate" class="donate-link"><i class="nf nf-fa-heart"></i> donate</a>
+                    <md-icon-button href="https://discord.gg/G9bZ92eg2n" target="_blank" title="Discord" aria-label="Discord"><md-icon>forum</md-icon></md-icon-button>
+                    <md-icon-button href="https://discord.gg/VZmHhUN2" target="_blank" title="Discord" aria-label="Discord"><md-icon>forum</md-icon></md-icon-button>
+                    <md-icon-button href="https://youtube.com/@MalikHw47" target="_blank" title="YouTube" aria-label="YouTube"><md-icon>smart_display</md-icon></md-icon-button>
+                    <md-icon-button href="https://twitch.tv/MalikHw47" target="_blank" title="Twitch" aria-label="Twitch"><md-icon>live_tv</md-icon></md-icon-button>
+                    <md-icon-button href="https://github.com/MalikHw" target="_blank" title="GitHub" aria-label="GitHub"><md-icon>code</md-icon></md-icon-button>
+                    <md-icon-button href="https://malikhw.github.io" target="_blank" title="Website" aria-label="Website"><md-icon>language</md-icon></md-icon-button>
+                    <md-icon-button href="mailto:help.malicorporation@gmail.com" title="Email" aria-label="Email"><md-icon>mail</md-icon></md-icon-button>
+                    <md-text-button href="https://malikhw.github.io/donate" target="_blank" title="Donate" class="donate-link"><md-icon slot="icon">favorite</md-icon> donate</md-text-button>
                 </div>
                 <div class="footer-links">
-                    <a href="https://github.com/MalikHw/GDIconMaker" target="_blank" class="source-link">
-                        <i class="nf nf-fa-code"></i> src code
-                    </a>
-                    <a href="https://github.com/MalikHw/GDIconMaker/issues" target="_blank" class="bug-link">
-                        <i class="nf nf-fa-bug"></i> report bug
-                    </a>
-                    <a href="https://github.com/MalikHw/GDIconMaker/pulls" target="_blank" class="pr-link">
-                        <i class="nf nf-fa-code_fork"></i> pull requests
-                    </a>
-                    <a href="https://forms.gle/1gLzxU36EePVKPaB6" target="_blank" class="feature-link">
-                        <i class="nf nf-fa-lightbulb_o"></i> request feature
-                    </a>
-                    <a href="privacy.html" class="privacy-link">
-                        <i class="nf nf-fa-lock"></i> privacy
-                    </a>
-                    <a href="../contact.html">Contact</a><a href="../about.html">About</a>
+                    <md-text-button href="https://github.com/MalikHw/GDIconMaker" target="_blank" class="source-link"><md-icon slot="icon">code</md-icon> src code</md-text-button>
+                    <md-text-button href="https://github.com/MalikHw/GDIconMaker/issues" target="_blank" class="bug-link"><md-icon slot="icon">bug_report</md-icon> report bug</md-text-button>
+                    <md-text-button href="https://github.com/MalikHw/GDIconMaker/pulls" target="_blank" class="pr-link"><md-icon slot="icon">account_tree</md-icon> pull requests</md-text-button>
+                    <md-text-button href="https://forms.gle/1gLzxU36EePVKPaB6" target="_blank" class="feature-link"><md-icon slot="icon">lightbulb</md-icon> request feature</md-text-button>
+                    <md-text-button href="privacy.html" class="privacy-link"><md-icon slot="icon">lock</md-icon> privacy</md-text-button>
+                    <md-text-button href="../contact.html">Contact</md-text-button>
+                    <md-text-button href="../about.html">About</md-text-button>
                 </div>
                 <p style="font-size: 12px; color: var(--text-light); margin-top: 15px;">
                     licensed under <a href="https://www.gnu.org/licenses/gpl-3.0.en.html#license-text" target="_blank" style="color: var(--accent);">GPL-v3</a>
@@ -298,7 +305,7 @@
         </div>
 
         <div class="changelog-container">
-            <h3><i class="nf nf-fa-history"></i> Changelog</h3>
+            <h3><md-icon>history</md-icon> Changelog</h3>
             <iframe id="changelogFrame" src="changelog.html"></iframe>
         </div>
     </div>
@@ -306,7 +313,7 @@
     <div class="crop-modal" id="cropModal">
         <div class="crop-modal-content">
             <div class="crop-header">
-                <h3><i class="nf nf-fa-crop"></i> crop ur pic</h3>
+                <h3><md-icon>crop</md-icon> crop ur pic</h3>
                 <div class="crop-progress" id="cropProgress"></div>
             </div>
             <div class="crop-container">
@@ -318,24 +325,24 @@
                 </div>
             </div>
             <div class="crop-controls">
-                <button type="button" id="undoCrop" class="crop-btn undo" disabled>
-                    <i class="nf nf-fa-undo"></i> undo
-                </button>
-                <button type="button" id="redoCrop" class="crop-btn redo" disabled>
-                    <i class="nf nf-fa-repeat"></i> redo
-                </button>
-                <button type="button" id="applyCropAll" class="crop-btn accent">
-                    <i class="nf nf-fa-copy"></i> apply to all
-                </button>
-                <button type="button" id="resetCrop" class="crop-btn reset">
-                    <i class="nf nf-fa-refresh"></i> reset
-                </button>
-                <button type="button" id="confirmCrop" class="crop-btn primary">
-                    <i class="nf nf-fa-check"></i> done
-                </button>
-                <button type="button" id="cancelCrop" class="crop-btn secondary">
-                    <i class="nf nf-fa-times"></i> skip
-                </button>
+                <md-text-button type="button" id="undoCrop" class="crop-btn undo" disabled>
+                    <md-icon slot="icon">undo</md-icon> undo
+                </md-text-button>
+                <md-text-button type="button" id="redoCrop" class="crop-btn redo" disabled>
+                    <md-icon slot="icon">redo</md-icon> redo
+                </md-text-button>
+                <md-text-button type="button" id="applyCropAll" class="crop-btn accent">
+                    <md-icon slot="icon">content_copy</md-icon> apply to all
+                </md-text-button>
+                <md-text-button type="button" id="resetCrop" class="crop-btn reset">
+                    <md-icon slot="icon">refresh</md-icon> reset
+                </md-text-button>
+                <md-text-button type="button" id="confirmCrop" class="crop-btn primary">
+                    <md-icon slot="icon">check</md-icon> done
+                </md-text-button>
+                <md-text-button type="button" id="cancelCrop" class="crop-btn secondary">
+                    <md-icon slot="icon">close</md-icon> skip
+                </md-text-button>
             </div>
         </div>
     </div>
