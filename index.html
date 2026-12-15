@@ -1,1 +1,355 @@
-<h1>GDIconMaker is down entirely. because it has some bugs and I am <strong>NOT</strong> willing to fix&maintain any of it. so it will be just down. interested on taking it from me? dm me on discord <i>MalikHw</i> so I could give it to you entirely. but make sure you continue maintaining it</h1><br><br><h2>EDIT: Wont give it away lol. will revive it</h2>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#667eea">
+    <title>GD Custom Icons Maker - Create Geometry Dash Icon from a picture</title>
+    <meta name="description" content="Free online tool to create custom Geometry Dash icons from a picture!. Upload your image and generate HD/UHD icon packs instantly!">
+    <meta name="keywords" content="geometry dash, gd icons, custom icons, icon pack maker, gd pack creator, geometry dash customization">
+    <meta name="author" content="MalikHw47">
+    <meta property="og:title" content="GD Custom Icons Maker">
+    <meta property="og:description" content="Create custom Geometry Dash icons from a pic!!">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="pack.png">
+    <meta name="share-text" content="Yo check out this free tool to make custom GD icons from any pic! No tutorials needed, just upload and download. Supports up to 99 images!">
+    <meta name="color-scheme" content="light dark">
+    <link rel="icon" type="image/png" href="pack.png">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2613515169840820" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div id="milestoneBar" class="milestone-bar" style="display:none;"></div>
+
+    <div class="main-layout">
+        <div class="youtube-container">
+            <h3><i class="nf nf-fa-youtube_play"></i> Tutorial</h3>
+            <div id="youtubeEmbed"></div>
+        </div>
+
+        <div class="main-container">
+            <h1><img src="head.png" alt="GD Custom Icons Maker" class="logo"></h1>
+            <p class="subtitle">(make ur custom gd icon pack) 2.209 only</p>
+
+            <div class="tutorial-dropdown">
+                <button type="button" class="tutorial-toggle" id="tutorialToggle">
+                    <i class="nf nf-fa-question_circle"></i> HOW TO INSTALL
+                    <i class="nf nf-fa-chevron_down tutorial-arrow"></i>
+                </button>
+                <div class="tutorial-content" id="tutorialContent">
+                    <div class="tutorial-section">
+                        <h3><i class="nf nf-fa-image"></i> How to get the custom pic</h3>
+                        <ol>
+                            <li>Put your picture here</li>
+                            <li>Add the metadata</li>
+                            <li>Click on the <strong>Generate Icon Pack</strong> button</li>
+                            <li>When you get the ZIP file:</li>
+                        </ol>
+                    </div>
+                    <div class="tutorial-section">
+                        <h3><i class="nf nf-fa-wrench"></i> Do the following:</h3>
+                        <ol>
+                            <li>Open GD</li>
+                            <li>Make sure you have <strong>Geode</strong></li>
+                            <li>Install the <strong>Texture Loader</strong> and <strong>More Icons</strong> mods from the index</li>
+                            <li>Restart</li>
+                            <li>Open <code>Settings > Graphics > Textures</code></li>
+                            <li>Drag-n-drop the TP to the right (just like Minecraft)</li>
+                            <li>Click apply</li>
+                            <li>Go to your icon set</li>
+                            <li><strong>THAT'S IT!</strong> (no need to change player colors as in 15/feb/2026 update)</li>
+                        </ol>
+                    </div>
+                    <div class="tutorial-section alternate">
+                        <h3><i class="nf nf-fa-clock_o"></i> You hate waiting for Geode:</h3>
+                        <ol>
+                            <li>Go to your Geometry Dash folder (usually at <code>C:\Program Files (x86)\Steam\steamapps\common\Geometry Dash\</code>)</li>
+                            <li>Go to the <code>resources</code> folder</li>
+                            <li>Open the ZIP you downloaded earlier and copy the whole <strong>ICONS</strong> folder there!</li>
+                            <li><em>(if you want your old icon back then do an integrity check on the game)</em></li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <div class="shortcuts-help">
+                <span class="shortcuts-icon" title="Keyboard Shortcuts">?</span>
+                <div class="shortcuts-tooltip">
+                    <strong>Keyboard Shortcuts:</strong>
+                    <ul>
+                        <li><kbd>Enter</kbd> - Confirm crop</li>
+                        <li><kbd>Esc</kbd> - Skip/Cancel</li>
+                        <li><kbd>R</kbd> - Reset crop</li>
+                        <li><kbd>A</kbd> - Apply to all</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div id="iconForm">
+                <div class="upload-section">
+                    <div class="upload-label" id="dropZone">
+                        <span class="upload-icon"><i class="nf nf-fa-folder_open"></i></span>
+                        <span>drop ur pics here or click (max 400 pics, 5MB each)</span>
+                        <input type="file" id="iconImage" name="iconImage[]" accept="image/*,image/gif" multiple>
+                    </div>
+                    <div id="imagePreview" class="image-preview"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="packIcon"><i class="nf nf-fa-image"></i> custom pack icon (optional):</label>
+                    <div class="pack-icon-upload">
+                        <input type="file" id="packIcon" name="packIcon" accept="image/*">
+                        <label for="packIcon" class="pack-icon-label">
+                            <i class="nf nf-fa-upload"></i> upload pack.png
+                        </label>
+                        <div id="packIconPreview" style="display:none;">
+                            <img id="packIconImg" src="" alt="Pack Icon">
+                            <button type="button" id="removePackIcon" class="remove-pack-icon">×</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="nf nf-fa-gamepad"></i> gamemodes:</label>
+                    <div class="ball-options">
+                        <label class="ball-checkbox">
+                            <input type="checkbox" id="doCube" name="doCube" checked>
+                            <span>cube</span>
+                        </label>
+                        <label class="ball-checkbox">
+                            <input type="checkbox" id="doWave" name="doWave" checked>
+                            <span>wave</span>
+                        </label>
+                        <label class="ball-checkbox">
+                            <input type="checkbox" id="doBall" name="doBall" checked>
+                            <span>ball</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="packName"><i class="nf nf-fa-tag"></i> pack name:</label>
+                    <input type="text" id="packName" name="packName" placeholder="my sick pack" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="packAuthor"><i class="nf nf-fa-user"></i> author:</label>
+                    <input type="text" id="packAuthor" name="packAuthor" placeholder="ur name" required>
+                </div>
+
+                <button type="button" id="submitBtn" class="submit-btn">
+                    <span class="btn-text"><i class="nf nf-fa-magic"></i> generate pack</span>
+                    <span class="btn-loading" style="display:none;">
+                        <i class="nf nf-fa-circle_o_notch nf-spin"></i> okay, it's cookin'...
+                    </span>
+                </button>
+            </div>
+
+            <div id="result" class="result"></div>
+
+            <div id="iconRequestCard" class="icon-request-card" style="display:none;">
+                <div class="icon-request-content">
+                    <i class="nf nf-fa-picture_o" style="font-size: 48px; color: var(--accent);"></i>
+                    <h3>I need a better website icon</h3>
+                    <p>got a cool idea for an icon for this site? You can help!(THIS IS NOT FOR TEXTURE PACK ICONS! DONT USE IT WRONG)</p>
+                    <a href="#" id="iconRequestBtn" target="_blank" class="icon-request-btn">
+                        <i class="nf nf-fa-external_link"></i> request icon
+                    </a>
+                </div>
+            </div>
+
+            <div class="faq-section" id="faq">
+                <h2 class="faq-heading">FAQ</h2>
+
+                <div class="faq-category">
+                    <h3 class="faq-cat-title">General Site Info</h3>
+
+                    <details class="faq-item">
+                        <summary>What is the primary purpose of this Icon Maker?</summary>
+                        <p>It converts any image you upload into a Geometry Dash icon disguised as an icon pack. You pick your picture, choose which gamemodes to generate (cube, wave, ball), give the pack a name, and download a ZIP that drops straight into your GD install. No Photoshop, no manual resizing, no reading wikis about texture atlases at midnight.</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Is this tool free to use for the community?</summary>
+                        <p>Yes. No paywalls, no premium tiers(besides that april fools joke)), no "basic plan." The source code is on GitHub under GPL-v3. It will stay free. If you want to support the dev there is a donate link in the footer, but that's entirely optional.</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Do I need to create an account to save my icon designs?</summary>
+                        <p>No account needed. Everything runs in your browser. Your author name gets saved to localStorage so you don't retype it every session, but there's no login, no email, no database with your data in it.</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Is this site affiliated with RobTop Games?</summary>
+                        <p>No. This is a fan-made tool with no official connection to RobTop Games or Geometry Dash. It's a community project. Use it at your own discretion, same as any third-party GD tool.</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>How can I report a bug or suggest a new feature?</summary>
+                        <p>Open an issue on the <a href="https://github.com/MalikHw/GDIconMaker/issues" target="_blank">GitHub Issues page</a> for bugs. For feature requests, there's a <a href="https://forms.gle/1gLzxU36EePVKPaB6" target="_blank">Google Form</a> linked in the footer. Please only discord if you wanna be friends, but i take those from the links here,</p>
+                    </details>
+                </div>
+
+                <div class="faq-category">
+                    <h3 class="faq-cat-title">Icon Customization &amp; Mechanics</h3>
+
+                    <details class="faq-item">
+                        <summary>Which Geometry Dash versions are currently supported?</summary>
+                        <p>GEODE: The tool targets GD 2.2 (specifically 2.2091) with Geode's Texture Loader. If you're on an older version, the pack won't even show up - Manual file replacement: in the zip data and u swap files manually? yes (ONLY 2.2 THO)</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>How do I change the primary and secondary colors of my icon?</summary>
+                        <p>As of the February 15 2026 update, you no longer need to manually set player colors to match your icon. Just install the pack and GD handles the colors automatically.</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Are glow effects and special gradients available?</summary>
+                        <p>The tool itself doesn't add effects on top — what you put in is what you get out, scaled and formatted correctly. its a IMAGE to icon</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Can I preview animations or just static poses?</summary>
+                        <p>Static only for now. The generated pack is a set of still textures. GIF inputs are supported but only the first frame gets used(hard for animated), so you're not getting animated icons in-game from this tool(yet...).</p>
+                    </details>
+                </div>
+
+                <div class="faq-category">
+                    <h3 class="faq-cat-title">Exporting &amp; Compatibility</h3>
+
+                    <details class="faq-item">
+                        <summary>In what file formats can I download my finished icons?</summary>
+                        <p>You get a ZIP containing PNG files, structured exactly the way Geode Texture Loader expects. You don't need to unpack anything(unless no geode) — just use the ZIP as-is with Texture Loader.</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Can I import these icons directly into my Geometry Dash game files?</summary>
+                        <p>Yes, two ways. The easier one: install <a href="https://geode-sdk.org/install" target="_blank">Geode</a>, grab the Texture Loader and More Icons mods from the index, then drag the ZIP into <code>Settings &gt; Graphics &gt; Textures</code> the same way Minecraft texture packs work. The manual way: open the ZIP and copy the <code>icons</code> folder into your GD <code>resources</code> folder, usually at <code>C:\Program Files (x86)\Steam\steamapps\common\Geometry Dash\resources\</code>. To revert, run a Steam integrity check on the game.</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Are the exported images high-resolution (HD) or standard (SD)?</summary>
+                        <p>The tool generates HD and UHD output. The exact resolution scales based on your input image quality, so feeding it a low-res picture will still produce low-res icons — garbage in, garbage out.</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Can I use the icons I create here for YouTube or Twitch channel branding?</summary>
+                        <p>Specify its made with gdiconmaker please</p>
+                    </details>
+                </div>
+
+                <div class="faq-category">
+                    <h3 class="faq-cat-title">Technical Troubleshooting</h3>
+
+                    <details class="faq-item">
+                        <summary>Does this tool work on mobile devices and tablets?</summary>
+                        <p>It does, but the crop interface is awkward on smaller screens. The site detects mobile and adjusts the layout. The actual pack generation works fine — it's just the cropping step that's a bit fiddly with touch input. but icons themselves for gd? Yes! as long as you have Geode</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>How do I clear my cache if the icons are not loading properly?</summary>
+                        <p>In Chrome or Edge: open DevTools (F12), right-click the refresh button, select "Empty Cache and Hard Reload." In Firefox: Ctrl+Shift+Delete, then clear cached web content. If the site has a service worker cached from a previous version, that can also cause stale behavior — you can unregister it from DevTools under Application &gt; Service Workers.</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Does the site support custom Texture Packs?</summary>
+                        <p>The output this tool generates <em>is</em> a texture pack, formatted for the Texture Loader mod. You're not applying someone else's pack — you're building your own from an image. If you want to combine this pack with another existing texture pack, Just drag the pack made from here to the top in Texture Loader, or just use the More Icons mod</p>
+                    </details>
+                </div>
+            </div>
+
+            <footer class="footer">
+                <p>made with <i class="nf nf-fa-heart"></i> and shit by <strong>MalikHw47</strong></p>
+                <div class="social-links">
+                    <a href="https://discord.gg/G9bZ92eg2n" target="_blank" title="Discord"><i class="nf nf-fa-discord"></i></a>
+                    <a href="https://discord.gg/VZmHhUN2" target="_blank" title="Discord"><i class="nf nf-md-discord"></i></a>
+                    <a href="https://youtube.com/@MalikHw47" target="_blank" title="YouTube"><i class="nf nf-fa-youtube_play"></i></a>
+                    <a href="https://twitch.tv/MalikHw47" target="_blank" title="Twitch"><i class="nf nf-fa-twitch"></i></a>
+                    <a href="https://github.com/MalikHw" target="_blank" title="GitHub"><i class="nf nf-fa-github"></i></a>
+                    <a href="https://malikhw.github.io" target="_blank" title="Website"><i class="nf nf-fa-globe"></i></a>
+                    <a href="mailto:help.malicorporation@gmail.com" title="Email"><i class="nf nf-fa-envelope"></i></a>
+                    <a href="https://malikhw.github.io/donate" target="_blank" title="Donate" class="donate-link"><i class="nf nf-fa-heart"></i> donate</a>
+                </div>
+                <div class="footer-links">
+                    <a href="https://github.com/MalikHw/GDIconMaker" target="_blank" class="source-link">
+                        <i class="nf nf-fa-code"></i> src code
+                    </a>
+                    <a href="https://github.com/MalikHw/GDIconMaker/issues" target="_blank" class="bug-link">
+                        <i class="nf nf-fa-bug"></i> report bug
+                    </a>
+                    <a href="https://github.com/MalikHw/GDIconMaker/pulls" target="_blank" class="pr-link">
+                        <i class="nf nf-fa-code_fork"></i> pull requests
+                    </a>
+                    <a href="https://forms.gle/1gLzxU36EePVKPaB6" target="_blank" class="feature-link">
+                        <i class="nf nf-fa-lightbulb_o"></i> request feature
+                    </a>
+                    <a href="privacy.html" class="privacy-link">
+                        <i class="nf nf-fa-lock"></i> privacy
+                    </a>
+                    <a href="../contact.html">Contact</a><a href="../about.html">About</a>
+                </div>
+                <p style="font-size: 12px; color: var(--text-light); margin-top: 15px;">
+                    licensed under <a href="https://www.gnu.org/licenses/gpl-3.0.en.html#license-text" target="_blank" style="color: var(--accent);">GPL-v3</a>
+                </p>
+            </footer>
+        </div>
+
+        <div class="changelog-container">
+            <h3><i class="nf nf-fa-history"></i> Changelog</h3>
+            <iframe id="changelogFrame" src="changelog.html"></iframe>
+        </div>
+    </div>
+
+    <div class="crop-modal" id="cropModal">
+        <div class="crop-modal-content">
+            <div class="crop-header">
+                <h3><i class="nf nf-fa-crop"></i> crop ur pic</h3>
+                <div class="crop-progress" id="cropProgress"></div>
+            </div>
+            <div class="crop-container">
+                <div class="crop-canvas-wrapper">
+                    <canvas id="cropCanvas"></canvas>
+                    <div class="crop-tip">
+                        <strong>tip:</strong> drag to move, resize from corners, or press enter to confirm
+                    </div>
+                </div>
+            </div>
+            <div class="crop-controls">
+                <button type="button" id="undoCrop" class="crop-btn undo" disabled>
+                    <i class="nf nf-fa-undo"></i> undo
+                </button>
+                <button type="button" id="redoCrop" class="crop-btn redo" disabled>
+                    <i class="nf nf-fa-repeat"></i> redo
+                </button>
+                <button type="button" id="applyCropAll" class="crop-btn accent">
+                    <i class="nf nf-fa-copy"></i> apply to all
+                </button>
+                <button type="button" id="resetCrop" class="crop-btn reset">
+                    <i class="nf nf-fa-refresh"></i> reset
+                </button>
+                <button type="button" id="confirmCrop" class="crop-btn primary">
+                    <i class="nf nf-fa-check"></i> done
+                </button>
+                <button type="button" id="cancelCrop" class="crop-btn secondary">
+                    <i class="nf nf-fa-times"></i> skip
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="imgproc.js"></script>
+    <script src="script2.js"></script>
+    <script src="icongen.js"></script>
+    <script src="script.js"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js');
+        });
+      }
+    </script>
+</body>
+</html>
